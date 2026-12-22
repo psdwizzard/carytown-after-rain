@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#121715">
-  <title>Carytown after rain — AnyWorld 2.5</title>
+  <title>Richmond after rain — AnyWorld 2.5</title>
   <style>
     :root {
       color-scheme: dark;
@@ -41,6 +41,49 @@
     }
     header strong { color: var(--paper); font-weight: 600; }
     header b { color: var(--amber); margin-inline: .12em; }
+    .films, .chapters { display: flex; }
+    .films a, .chapters a {
+      color: var(--ash);
+      font-size: .875rem;
+      line-height: 1.3;
+      text-decoration: none;
+      padding: .85rem;
+    }
+    .films a {
+      flex: 1;
+      text-align: center;
+      border-bottom: 2px solid var(--line);
+    }
+    .films small, .chapters small {
+      font-variant-numeric: tabular-nums;
+      font-size: .75rem;
+    }
+    .films small { margin-left: .3em; }
+    nav a[aria-current] {
+      border-color: var(--amber);
+      color: var(--paper);
+      background: #222924;
+    }
+    nav a[aria-current] small { color: var(--amber); }
+    nav a:focus-visible { outline-offset: -3px; }
+    .chapters {
+      position: relative;
+      overflow-x: auto;
+      scrollbar-color: #667069 #222924;
+      scrollbar-width: thin;
+    }
+    .chapters a {
+      flex: 1 0 auto;
+      border-top: 2px solid var(--line);
+      font-size: .8125rem;
+    }
+    .chapters a[aria-current] { border-color: var(--amber); }
+    .chapters small { display: block; margin-bottom: .25rem; }
+    .scope { max-width: 68ch; margin-block: .6rem 1.5rem; }
+    @media (max-width: 36rem) {
+      .films a { padding: .65rem .25rem; }
+      .films small { display: block; margin: .2rem 0 0; }
+    }
     video {
       display: block;
       width: 100%;
@@ -95,9 +138,16 @@
       stroke-linejoin: round;
     }
     #copy { color: var(--amber); border-color: #705e49; }
+    #moment {
+      display: block;
+      margin-top: .25rem;
+      color: var(--ash);
+      font-size: .75rem;
+      font-variant-numeric: tabular-nums;
+    }
     button:disabled { opacity: .5; cursor: default; }
     @media (hover: hover) {
-      .row > :not(:disabled):hover { background: #252c28; }
+      .row > :not(:disabled):hover, nav a:hover { background: #252c28; }
       footer a:hover { color: var(--paper); }
     }
     :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
@@ -107,7 +157,7 @@
       font-size: .8125rem;
       color: var(--amber);
     }
-    input {
+    input[type="url"] {
       display: block;
       width: 100%;
       margin-top: .5rem;
@@ -119,6 +169,29 @@
     }
     #stills { display: block; border-top: 1px solid var(--line); }
     h2 { margin: 0 0 .35rem; font: 400 1.75rem Georgia, serif; }
+    #detail { padding-block: 1rem 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+    #detail h3, #surfaces h3 { margin: 0 0 .35rem; font: 400 1.3rem Georgia, serif; color: var(--amber); }
+    #detail .row { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 44rem; margin-top: .85rem; }
+    #detail .row a { text-align: center; }
+    @media (min-width: 48rem) and (min-height: 30rem) {
+      #detail .row { grid-template-columns: 1fr 1.5fr 1fr 1fr; }
+    }
+    #surfaces { margin-block: 2rem 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    #surfaces p { max-width: 68ch; }
+    .compare { margin-top: .7rem; max-width: 52rem; }
+    .compare input { accent-color: var(--amber); margin: 0; }
+    .compare label {
+      display: inline-block;
+      padding: .85rem 1rem .85rem .35rem;
+      font-size: .875rem;
+      cursor: pointer;
+    }
+    .compare input:checked + label { color: var(--amber); }
+    .wall { display: grid; background: #080a09; }
+    .wall a { grid-area: 1 / 1; min-width: 0; }
+    .wall img { display: block; width: 100%; height: auto; aspect-ratio: 1728 / 910; }
+    #decals-on:checked ~ .wall .bare,
+    #decals-off:checked ~ .wall .paper { visibility: hidden; }
     .frames {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
@@ -128,6 +201,7 @@
     .frames a { font-size: .875rem; text-decoration: none; }
     .frames a:hover { color: var(--amber); }
     .frames img {
+      aspect-ratio: 1728 / 910;
       display: block;
       width: 100%;
       height: auto;
@@ -137,10 +211,12 @@
     .jump { display: inline-block; margin-top: .65rem; font-size: .875rem; color: var(--amber); }
     footer {
       border-top: 1px solid var(--line);
-      padding-top: .9rem;
-      font-size: .75rem;
+      padding-block: 1.15rem;
+      font-size: .875rem;
+      line-height: 1.6;
       color: var(--ash);
     }
+    footer div + div { margin-top: .5rem; }
     @media (min-width: 36rem) {
       main { width: calc(100% - 2 * var(--inset)); }
       header, section, footer { margin-inline: 0; }
@@ -162,14 +238,51 @@
       <span><strong>AnyWorld 2.5</strong> <b>·</b> Unreal Engine 5.9</span>
       <span>Richmond, VA</span>
     </header>
-    <video id="film" aria-labelledby="title" controls playsinline preload="metadata"
-           width="1728" height="910" poster="cover.jpg" src="corner.mp4"></video>
+    <nav class="films" aria-label="Films">
+      <a id="district" href="#district=0" data-poster="byrd.jpg" data-note="tour-note">District tour <small>1:14</small></a>
+      <a id="street" href="#street=0" data-poster="galaxy.png" data-note="street-note">Street details <small>0:49</small></a>
+      <a id="corner" href="#t=0" data-poster="cover.jpg" data-note="walk-note">Uncut walk <small>0:57</small></a>
+    </nav>
+    <video id="film" controls playsinline preload="metadata" width="1728" height="910"></video>
+    <noscript><a href="district.mp4">District tour</a> · <a href="street.mp4">Street details</a> · <a href="corner.mp4">Uncut walk</a></noscript>
+    <nav id="district-chapters" class="chapters" aria-label="District tour chapters" hidden>
+      <a href="#district=0"><small>0:00</small>Belmont</a>
+      <a href="#district=6"><small>0:06</small>Above West Cary</a>
+      <a href="#district=14"><small>0:14</small>Can Can Brasserie</a>
+      <a href="#district=21"><small>0:21</small>West Cary Street</a>
+      <a href="#district=29"><small>0:29</small>Floyd Avenue</a>
+      <a href="#district=36"><small>0:36</small>Saint Benedict</a>
+      <a href="#district=43"><small>0:43</small>Virginia Museum of Fine Arts</a>
+      <a href="#district=52"><small>0:52</small>Byrd Theatre</a>
+      <a href="#district=65"><small>1:05</small>Back to Belmont</a>
+    </nav>
+    <nav id="street-chapters" class="chapters" aria-label="Street details chapters" hidden>
+      <a href="#street=0"><small>0:00</small>Nouveau Provisions</a>
+      <a href="#street=7"><small>0:07</small>Les Crêpes</a>
+      <a href="#street=14"><small>0:14</small>Galaxy Diner</a>
+      <a href="#street=21"><small>0:21</small>Antiques</a>
+      <a href="#street=28"><small>0:28</small>Mellow Mushroom</a>
+      <a href="#street=35"><small>0:35</small>World of Mirth</a>
+      <a href="#street=42"><small>0:42</small>Byrd Theatre · east</a>
+    </nav>
     <section aria-labelledby="title">
       <div>
-        <h1 id="title">Carytown <i>after rain</i></h1>
-        <p>W Cary &amp; S Belmont</p>
-        <p class="context">An uncut walk to One Eyed Jacques.</p>
+        <h1 id="title">Richmond <i>after rain</i></h1>
+        <div id="tour-note">
+          <p>Carytown &amp; the Museum District</p>
+          <p class="context">Review cut · Nine views with stereo game audio.</p>
+        </div>
+        <div id="street-note" hidden>
+          <p>Carytown at street level</p>
+          <p class="context">Seven walks in the same game district, with sound.</p>
+        </div>
+        <div id="walk-note" hidden>
+          <p>Carytown · W Cary &amp; S Belmont</p>
+          <p class="context">An uncut walk to One Eyed Jacques.</p>
+        </div>
+        <p class="context">This fictional after-rain world is independent of the local venues.</p>
         <a class="jump" href="#stills">View game stills</a>
+        · <a class="jump" href="#surfaces">Compare decals</a>
       </div>
       <div class="actions">
         <div class="row">
@@ -177,11 +290,11 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>
             Replay
           </button>
-          <button type="button" id="copy" hidden>
+          <button type="button" id="copy" aria-label="Share this moment: copy time link" aria-describedby="moment" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 2-2a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m5 2-2 2a5 5 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg>
-            Copy time link
+            <span>Share this moment<small id="moment"></small></span>
           </button>
-          <a href="corner.mp4" download>
+          <a id="download" href="district.mp4" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
             Download
           </a>
@@ -194,17 +307,61 @@
     </section>
     <section id="stills" aria-labelledby="stills-title">
       <h2 id="stills-title">Game stills</h2>
-      <p class="context">Open a still at full size, then pinch to zoom.</p>
-      <div class="frames">
-        <a href="crossing.png"><img src="crossing.png" width="1728" height="910" alt="">The crossing</a>
-        <a href="blue.png"><img src="blue.png" width="1728" height="910" alt="">Close-up in blue</a>
-        <a href="cannabist.png"><img src="cannabist.png" width="1728" height="910" alt="">Cannabist behind the tree</a>
-        <a href="shutters.png"><img src="shutters.png" width="1728" height="910" alt="">Broken glass and shutters</a>
-        <a href="shop.png"><img src="shop.png" width="1728" height="910" alt="">Shop inscription and shelves</a>
+      <p class="scope">This first playable district spans about 1.25 km² of Carytown and the Museum District, with 2,090 mapped building footprints. Surrounding streets add context. Exteriors are interpretations, not photo replicas. Store names span different years, and not all original architecture is verified. In the game, only One Eyed Jacques is open.</p>
+      <p class="scope">The Uncut walk and five stills marked “Original corner” show the earlier Belmont level. Its civil defense placard became a high-water warning in the district.</p>
+      <div id="detail">
+        <h3>4K texture checks</h3>
+        <p class="context">Captured in the new district at native 3840 × 2022. Paint + metal uses the camera angle from 0:56 in the uncut walk.</p>
+        <div class="row">
+          <a href="belmont-4k.png">Paint + metal</a>
+          <a href="cannabist-4k.png">Cannabist · shutters &amp; painted brick</a>
+          <a href="antiques-4k.png">Blue boards</a>
+          <a href="byrd-4k.png">Byrd marquee</a>
+        </div>
       </div>
-      <a class="jump" href="#film">Back to the walk</a>
+      <p class="context">Open a still at full size, then pinch to zoom.</p>
+      <a class="jump" href="#surfaces">Compare decals on and off</a>
+      <div class="frames">
+        <a href="byrd.png">Byrd Theatre</a>
+        <a href="cary.png">West Cary Street</a>
+        <a href="galaxy.png">Galaxy Diner</a>
+        <a href="mellow.png">Mellow Mushroom</a>
+        <a href="optical.png">Carytown Optical</a>
+        <a href="can-can.png">Can Can Brasserie</a>
+        <a href="portico.png" data-alt="Striped awnings, steps and a lit portico.">Les Crêpes</a>
+        <a href="wall-mural.png" data-alt="Faded sumo figures and the old 東京 lettering below eight blind arches on ochre brick">Belmont Avenue mural</a>
+        <a href="museum.png">Virginia Museum of Fine Arts</a>
+        <a href="benedict.png">Saint Benedict</a>
+        <a href="floyd.png">Floyd Avenue</a>
+        <a href="grove.png" data-alt="A lamp-lit yellow apartment building with a three-storey gallery on Grove Avenue.">Grove Avenue</a>
+        <a href="roofline.png">Above the rooftops</a>
+        <a href="crossing.png">Original corner · The crossing</a>
+        <a href="blue.png">Original corner · Close-up in blue</a>
+        <a href="cannabist.png">Original corner · Cannabist behind the tree</a>
+        <a href="shutters.png">Original corner · Broken glass and shutters</a>
+        <a href="shop.png">Original corner · Shop inscription and shelves</a>
+      </div>
+      <div id="surfaces">
+        <h3 id="surface-title">Belmont Library · Side wall</h3>
+        <p class="context">The brick surface and stains remain when the two projected paper posters are switched off. Across the district, high-resolution color is paired with shared or procedural detail for relief and roughness; not every building has its own set of PBR maps.</p>
+        <div class="compare" role="group" aria-labelledby="surface-title">
+          <input type="radio" id="decals-on" name="decals" aria-controls="wall" checked><label for="decals-on">Decals on</label>
+          <input type="radio" id="decals-off" name="decals" aria-controls="wall"><label for="decals-off">Decals off</label>
+          <div id="wall" class="wall">
+            <a class="paper" href="wall-paper.png"><img loading="lazy" src="wall-paper.png" width="1728" height="910" alt="Library wall with two flood warning posters, full size"></a>
+            <a class="bare" href="wall-brick.png"><img loading="lazy" src="wall-brick.png" width="1728" height="910" alt="Same library wall without posters, full size"></a>
+          </div>
+        </div>
+      </div>
+      <a class="jump" href="#film">Back to the film</a>
     </section>
-    <footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+    <footer>
+      <div>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></div>
+      <div>Building heights: City of Richmond / Sanborn, <a href="https://www.fisheries.noaa.gov/inport/item/80312">2025 LiDAR via NOAA</a></div>
+      <div>Street tree measurements: City of Richmond, Public Works, <a href="https://www.rva.gov/public-works/urban-forestry">Urban Forestry</a></div>
+      <div>77 paved lots and bays: City of Richmond, Transportation Surface</div>
+      <div>Building history, where available: <a href="https://rva.gov/assessor-real-estate">Richmond City Assessor</a> and <a href="https://www.dhr.virginia.gov/historic-registers/">Virginia DHR historic district inventories</a></div>
+    </footer>
   </main>
   <script>
     const film = document.getElementById('film');
@@ -214,43 +371,115 @@
     const manual = document.getElementById('manual');
     const link = document.getElementById('link');
 
-    function seekToLink() {
-      if (film.readyState < film.HAVE_METADATA) return;
-      const match = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
-      if (match) film.currentTime = Math.min(Number(match[1]), film.duration);
+    const moment = document.getElementById('moment');
+    const films = new Map();
+    for (const tab of document.querySelectorAll('.films a')) {
+      const key = tab.hash.slice(1).split('=')[0];
+      const strip = document.getElementById(`${tab.id}-chapters`);
+      const chapters = strip && Array.from(strip.children, a => ({ a, start: Number(a.hash.split('=')[1]) })).reverse();
+      films.set(key, { tab, key, strip, chapters, name: tab.firstChild.textContent.trim() });
+    }
+    let selected, active, pending, lastSecond;
+
+    function clock(seconds) {
+      return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     }
 
-    function ready() {
-      seekToLink();
+    function updateMoment() {
+      const seconds = Math.floor(pending ?? film.currentTime);
+      if (seconds === lastSecond) return;
+      lastSecond = seconds;
+      moment.textContent = `${selected.name} · ${clock(seconds)}`;
+      const { strip, chapters } = selected;
+      if (!strip) return;
+      const { a } = chapters.find(chapter => chapter.start <= seconds);
+      if (active === a) return;
+      if (active) active.removeAttribute('aria-current');
+      active = a;
+      a.setAttribute('aria-current', 'time');
+      strip.scrollLeft = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+    }
+
+    function seek() {
+      if (film.readyState < film.HAVE_METADATA) return;
+      if (pending !== null && pending !== film.currentTime) {
+        film.currentTime = Math.min(pending, film.duration);
+      }
+      pending = null;
+      updateMoment();
       replay.disabled = copy.disabled = false;
     }
-    replay.hidden = copy.hidden = false;
-    replay.disabled = copy.disabled = true;
-    if (film.readyState >= film.HAVE_METADATA) ready();
-    else film.addEventListener('loadedmetadata', ready, { once: true });
-    window.addEventListener('hashchange', seekToLink);
 
-    replay.addEventListener('click', async () => {
+    function route() {
+      const match = /^#(district|street|t)=(\d+(?:\.\d+)?)$/.exec(location.hash);
+      if (!match && selected && location.hash) return;
+      const next = films.get(match ? match[1] : 'district');
+      pending = match ? Number(match[2]) : 0;
+      manual.hidden = true;
       message.textContent = '';
-      film.currentTime = 0;
+      if (selected !== next) {
+        if (selected) selected.tab.removeAttribute('aria-current');
+        if (active) active.removeAttribute('aria-current');
+        active = lastSecond = null;
+        selected = next;
+        for (const entry of films.values()) {
+          document.getElementById(entry.tab.dataset.note).hidden = entry !== selected;
+          if (entry.strip) entry.strip.hidden = entry !== selected;
+        }
+        const { tab } = selected;
+        tab.setAttribute('aria-current', 'true');
+        film.setAttribute('aria-labelledby', `${tab.id} title`);
+        film.poster = tab.dataset.poster;
+        film.src = document.getElementById('download').href = `${tab.id}.mp4`;
+        replay.disabled = copy.disabled = true;
+      } else {
+        seek();
+      }
+      updateMoment();
+    }
+
+    async function play() {
       try {
         await film.play();
       } catch (error) {
-        if (error.name !== 'AbortError') message.textContent = 'Use Play on the video to start again.';
+        if (error.name !== 'AbortError') message.textContent = 'Use Play on the video to continue.';
       }
+    }
+
+    replay.hidden = copy.hidden = false;
+    film.addEventListener('loadedmetadata', seek);
+    film.addEventListener('timeupdate', updateMoment);
+    window.addEventListener('hashchange', route);
+    route();
+
+    document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (a.hash !== location.hash) history.pushState(null, '', a.hash);
+      route();
+      if (a.parentElement === selected.strip) {
+        if (film.getBoundingClientRect().top < 0) film.scrollIntoView();
+        play();
+      }
+    }));
+
+    replay.addEventListener('click', () => {
+      message.textContent = '';
+      manual.hidden = true;
+      film.currentTime = 0;
+      play();
     });
 
     copy.addEventListener('click', async () => {
       const seconds = Math.floor(film.currentTime);
       const url = new URL(location.href);
       url.search = '';
-      url.hash = `t=${seconds}`;
+      url.hash = `${selected.key}=${seconds}`;
       manual.hidden = true;
       message.textContent = '';
       try {
         await navigator.clipboard.writeText(url.href);
-        const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-        message.textContent = `Link copied at ${time}.`;
+        message.textContent = `Link copied at ${clock(seconds)}.`;
       } catch {
         link.value = url.href;
         manual.hidden = false;
@@ -259,6 +488,23 @@
       }
     });
     link.addEventListener('click', () => link.select());
+
+    // Keep full-resolution PNGs off the network until the gallery is near.
+    const stills = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        stills.unobserve(target);
+        target.src = target.parentElement.href;
+      }
+    }, { rootMargin: '160px' });
+    document.querySelectorAll('.frames a').forEach(a => {
+      const img = new Image(1728, 910);
+      img.alt = a.dataset.alt ?? '';
+      img.decoding = 'async';
+      img.fetchPriority = 'low';
+      a.prepend(img);
+      stills.observe(img);
+    });
   </script>
 </body>
 </html>
