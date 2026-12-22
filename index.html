@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#121715">
+  <title>Carytown after rain — AnyWorld 2.5</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #efece2;
+      --ash: #b5bcb4;
+      --amber: #e5ba89;
+      --line: #39413d;
+      --inset: clamp(1rem, 4vw, 3rem);
+      font-family: system-ui, sans-serif;
+      color: var(--paper);
+      background: #121715;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main {
+      max-width: 1728px;
+      margin: auto;
+      padding-bottom: 1.25rem;
+    }
+    header, section, footer { margin-inline: var(--inset); }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .35rem .65rem;
+      padding-block: 1rem;
+      color: var(--ash);
+      font-size: clamp(.6875rem, 1vw, .8125rem);
+      letter-spacing: .025em;
+    }
+    header strong { color: var(--paper); font-weight: 600; }
+    header b { color: var(--amber); margin-inline: .12em; }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1728 / 910;
+      background: #080a09;
+      box-shadow: 0 .8rem 2.5rem -1rem #0009;
+    }
+    section {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem 2rem;
+      padding-block: 1.6rem;
+    }
+    h1 {
+      margin: 0 0 .55rem;
+      font: 400 clamp(2rem, 5vw, 3.25rem)/1.08 Georgia, serif;
+      letter-spacing: -.04em;
+    }
+    h1 i { color: var(--amber); white-space: nowrap; }
+    p { margin: 0; font-size: .9375rem; line-height: 1.55; }
+    .context { color: var(--ash); }
+    .actions { width: 100%; }
+    .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+    a { color: inherit; text-underline-offset: .23em; }
+    .row > * {
+      display: flex;
+      flex: 1 0 auto;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: .45rem;
+      min-height: 44px;
+      padding: .8rem .45rem;
+      border: 1px solid var(--line);
+      border-radius: .35rem;
+      background: transparent;
+      color: var(--paper);
+      font: 500 .8125rem/1.2 system-ui, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .row svg {
+      width: 1.125rem;
+      height: 1.125rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #copy { color: var(--amber); border-color: #705e49; }
+    button:disabled { opacity: .5; cursor: default; }
+    @media (hover: hover) {
+      .row > :not(:disabled):hover { background: #252c28; }
+      footer a:hover { color: var(--paper); }
+    }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    #status:not(:empty), #manual {
+      display: block;
+      margin-top: .75rem;
+      font-size: .8125rem;
+      color: var(--amber);
+    }
+    input {
+      display: block;
+      width: 100%;
+      margin-top: .5rem;
+      padding: .65rem;
+      background: #080a09;
+      color: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 1rem;
+    }
+    #stills { display: block; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 .35rem; font: 400 1.75rem Georgia, serif; }
+    .frames {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      gap: 1.5rem 1rem;
+      margin-top: 1.2rem;
+    }
+    .frames a { font-size: .875rem; text-decoration: none; }
+    .frames a:hover { color: var(--amber); }
+    .frames img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: .6rem;
+      background: #080a09;
+    }
+    .jump { display: inline-block; margin-top: .65rem; font-size: .875rem; color: var(--amber); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: .9rem;
+      font-size: .75rem;
+      color: var(--ash);
+    }
+    @media (min-width: 36rem) {
+      main { width: calc(100% - 2 * var(--inset)); }
+      header, section, footer { margin-inline: 0; }
+      .actions { width: auto; max-width: 100%; }
+      .row > * { flex-direction: row; padding-inline: .9rem; }
+    }
+    @media (orientation: landscape) {
+      main {
+        max-width: min(1728px, max(72vh, 100vh - 15rem) * 1728 / 910);
+        max-width: min(1728px, max(72svh, 100svh - 15rem) * 1728 / 910);
+      }
+      section { padding-block: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span><strong>AnyWorld 2.5</strong> <b>·</b> Unreal Engine 5.9</span>
+      <span>Richmond, VA</span>
+    </header>
+    <video id="film" aria-labelledby="title" controls playsinline preload="metadata"
+           width="1728" height="910" poster="cover.jpg" src="corner.mp4"></video>
+    <section aria-labelledby="title">
+      <div>
+        <h1 id="title">Carytown <i>after rain</i></h1>
+        <p>W Cary &amp; S Belmont</p>
+        <p class="context">An uncut walk to One Eyed Jacques.</p>
+        <a class="jump" href="#stills">View game stills</a>
+      </div>
+      <div class="actions">
+        <div class="row">
+          <button type="button" id="replay" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>
+            Replay
+          </button>
+          <button type="button" id="copy" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 2-2a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m5 2-2 2a5 5 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg>
+            Copy time link
+          </button>
+          <a href="corner.mp4" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Download
+          </a>
+        </div>
+        <div id="status" role="status"></div>
+        <label id="manual" hidden>Copy this time link:
+          <input id="link" type="url" readonly>
+        </label>
+      </div>
+    </section>
+    <section id="stills" aria-labelledby="stills-title">
+      <h2 id="stills-title">Game stills</h2>
+      <p class="context">Open a still at full size, then pinch to zoom.</p>
+      <div class="frames">
+        <a href="crossing.png"><img src="crossing.png" width="1728" height="910" alt="">The crossing</a>
+        <a href="blue.png"><img src="blue.png" width="1728" height="910" alt="">Close-up in blue</a>
+        <a href="cannabist.png"><img src="cannabist.png" width="1728" height="910" alt="">Cannabist behind the tree</a>
+        <a href="shutters.png"><img src="shutters.png" width="1728" height="910" alt="">Broken glass and shutters</a>
+        <a href="shop.png"><img src="shop.png" width="1728" height="910" alt="">Shop inscription and shelves</a>
+      </div>
+      <a class="jump" href="#film">Back to the walk</a>
+    </section>
+    <footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+  </main>
+  <script>
+    const film = document.getElementById('film');
+    const replay = document.getElementById('replay');
+    const copy = document.getElementById('copy');
+    const message = document.getElementById('status');
+    const manual = document.getElementById('manual');
+    const link = document.getElementById('link');
+
+    function seekToLink() {
+      if (film.readyState < film.HAVE_METADATA) return;
+      const match = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
+      if (match) film.currentTime = Math.min(Number(match[1]), film.duration);
+    }
+
+    function ready() {
+      seekToLink();
+      replay.disabled = copy.disabled = false;
+    }
+    replay.hidden = copy.hidden = false;
+    replay.disabled = copy.disabled = true;
+    if (film.readyState >= film.HAVE_METADATA) ready();
+    else film.addEventListener('loadedmetadata', ready, { once: true });
+    window.addEventListener('hashchange', seekToLink);
+
+    replay.addEventListener('click', async () => {
+      message.textContent = '';
+      film.currentTime = 0;
+      try {
+        await film.play();
+      } catch (error) {
+        if (error.name !== 'AbortError') message.textContent = 'Use Play on the video to start again.';
+      }
+    });
+
+    copy.addEventListener('click', async () => {
+      const seconds = Math.floor(film.currentTime);
+      const url = new URL(location.href);
+      url.search = '';
+      url.hash = `t=${seconds}`;
+      manual.hidden = true;
+      message.textContent = '';
+      try {
+        await navigator.clipboard.writeText(url.href);
+        const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+        message.textContent = `Link copied at ${time}.`;
+      } catch {
+        link.value = url.href;
+        manual.hidden = false;
+        link.focus();
+        link.select();
+      }
+    });
+    link.addEventListener('click', () => link.select());
+  </script>
+</body>
+</html>
