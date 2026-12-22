@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#121715">
-  <title>Richmond after rain — AnyWorld 2.5</title>
+  <meta name="theme-color" content="#091b1a">
+  <title>The Tide Office — Richmond · After Rain</title>
   <style>
     :root {
       color-scheme: dark;
-      --paper: #efece2;
-      --ash: #b5bcb4;
-      --amber: #e5ba89;
-      --line: #39413d;
+      --paper: #f5f0de;
+      --ash: #b3c6bc;
+      --amber: #e6c680;
+      --line: #385451;
+      --jade: #193c39;
       --inset: clamp(1rem, 4vw, 3rem);
       font-family: system-ui, sans-serif;
       color: var(--paper);
-      background: #121715;
+      background: #091b1a;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { margin: 0; }
+    body { margin: 0; background: linear-gradient(165deg, #123431, transparent 72rem); }
     main {
       max-width: 1728px;
       margin: auto;
@@ -39,9 +40,11 @@
       font-size: clamp(.6875rem, 1vw, .8125rem);
       letter-spacing: .025em;
     }
-    header strong { color: var(--paper); font-weight: 600; }
-    header b { color: var(--amber); margin-inline: .12em; }
+    .city { font: 400 clamp(1.15rem, 2vw, 1.45rem) Georgia, serif; color: var(--paper); letter-spacing: -.02em; }
+    .city i { color: var(--amber); }
+    header a { font-size: .8125rem; color: var(--amber); }
     .films, .chapters { display: flex; }
+    .films { border-top: 1px solid var(--line); }
     .films a, .chapters a {
       color: var(--ash);
       font-size: .875rem;
@@ -62,14 +65,14 @@
     nav a[aria-current] {
       border-color: var(--amber);
       color: var(--paper);
-      background: #222924;
+      background: var(--jade);
     }
     nav a[aria-current] small { color: var(--amber); }
     nav a:focus-visible { outline-offset: -3px; }
     .chapters {
       position: relative;
       overflow-x: auto;
-      scrollbar-color: #667069 #222924;
+      scrollbar-color: #587670 var(--jade);
       scrollbar-width: thin;
     }
     .chapters a {
@@ -81,9 +84,15 @@
     .chapters small { display: block; margin-bottom: .25rem; }
     .scope { max-width: 68ch; margin-block: .6rem 1.5rem; }
     @media (max-width: 36rem) {
-      .films a { padding: .65rem .25rem; }
+      .films a { display: grid; align-content: space-between; padding: .65rem .25rem; font-size: .8125rem; }
       .films small { display: block; margin: .2rem 0 0; }
     }
+    @media (max-width: 48rem) {
+      #latest { display: grid; grid-template-columns: repeat(2, 1fr); }
+      #latest a { display: flex; justify-content: space-between; align-items: center; gap: .4rem; min-height: 44px; padding: .5rem .65rem; text-align: left; }
+      #latest small { margin: 0; }
+    }
+    #latest:not([hidden]) ~ video { aspect-ratio: 1920 / 1012; }
     video {
       display: block;
       width: 100%;
@@ -105,7 +114,10 @@
       font: 400 clamp(2rem, 5vw, 3.25rem)/1.08 Georgia, serif;
       letter-spacing: -.04em;
     }
-    h1 i { color: var(--amber); white-space: nowrap; }
+    .credit { margin-bottom: .75rem; color: var(--amber); font-size: .75rem; letter-spacing: .04em; }
+    .summary { flex: 1 1 26rem; }
+    .summary p { max-width: 50ch; }
+    .index { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; }
     p { margin: 0; font-size: .9375rem; line-height: 1.55; }
     .context { color: var(--ash); }
     .actions { width: 100%; }
@@ -147,7 +159,7 @@
     }
     button:disabled { opacity: .5; cursor: default; }
     @media (hover: hover) {
-      .row > :not(:disabled):hover, nav a:hover { background: #252c28; }
+      .row > :not(:disabled):hover, nav a:hover { background: var(--jade); }
       footer a:hover { color: var(--paper); }
     }
     :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
@@ -167,8 +179,88 @@
       border: 1px solid var(--line);
       font-size: 1rem;
     }
-    #stills { display: block; border-top: 1px solid var(--line); }
-    h2 { margin: 0 0 .35rem; font: 400 1.75rem Georgia, serif; }
+    section.spread { display: block; border-top: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 4rem); }
+    h2 { margin: 0 0 .6rem; font: 400 clamp(1.75rem, 4vw, 2.75rem)/1.1 Georgia, serif; letter-spacing: -.03em; }
+    .eyebrow { margin-bottom: .65rem; color: var(--amber); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; }
+    .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1.25rem 3rem; }
+    .story p + p { margin-top: .85rem; }
+    kbd { font: 600 .875rem system-ui, sans-serif; color: var(--amber); }
+    .places { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block: 1rem; }
+    .places label { cursor: pointer; font-size: .875rem; padding-block: .8rem; }
+    .places input { accent-color: var(--amber); margin: 0 .35rem 0 0; }
+    .places input:checked + span { color: var(--amber); }
+    @media (max-width: 40rem) {
+      .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .65rem; }
+      .places label { display: flex; align-items: center; min-height: 44px; padding-block: .45rem; overflow-wrap: anywhere; }
+    }
+    .scene {
+      position: relative;
+      aspect-ratio: 1728 / 910;
+      background: #080a09;
+      touch-action: pan-y pinch-zoom;
+      cursor: ew-resize;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .scene img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .scene img:first-child { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .scene img:last-child { clip-path: inset(0 0 0 var(--split)); }
+    .scene::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      background: var(--amber);
+      box-shadow: 0 0 5px #0008;
+      transform: translateX(-50%);
+    }
+    .scene.full::after { display: none; }
+    .scrub { display: flex; align-items: center; gap: .75rem; margin-block: .6rem; }
+    .scrub button {
+      padding: .65rem .8rem;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: .25rem;
+      background: transparent;
+      font: 500 .875rem system-ui, sans-serif;
+      color: var(--paper);
+      cursor: pointer;
+    }
+    .scrub button[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+    .scrub input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--amber); }
+    #material p { max-width: 68ch; }
+    #finish {
+      margin-block: 1.25rem .65rem;
+      max-width: 100%;
+      min-height: 44px;
+      padding: .55rem .75rem;
+      font: inherit;
+      color: var(--paper);
+      background: var(--jade);
+      border: 1px solid var(--line);
+      border-radius: .25rem;
+    }
+    .buffers { display: flex; flex-wrap: wrap; }
+    .buffers label { position: relative; flex: 1 1 0; cursor: pointer; }
+    .buffers input { position: absolute; opacity: 0; }
+    .buffers span {
+      display: grid;
+      place-items: center;
+      height: 100%;
+      min-height: 44px;
+      padding: .5rem .25rem;
+      border-bottom: 2px solid var(--line);
+      text-align: center;
+      font-size: clamp(.75rem, 1.5vw, .875rem);
+      color: var(--ash);
+    }
+    .buffers input:checked + span { color: var(--amber); background: var(--jade); border-color: var(--amber); }
+    .buffers input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: -3px; }
+    #buffer-view { display: block; aspect-ratio: 1920 / 1011; background: #080a09; }
+    #buffer-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    #archive .films { margin-block: 1.25rem; }
     #detail { padding-block: 1rem 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
     #detail h3, #surfaces h3 { margin: 0 0 .35rem; font: 400 1.3rem Georgia, serif; color: var(--amber); }
     #detail .row { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 44rem; margin-top: .85rem; }
@@ -192,15 +284,17 @@
     .wall img { display: block; width: 100%; height: auto; aspect-ratio: 1728 / 910; }
     #decals-on:checked ~ .wall .bare,
     #decals-off:checked ~ .wall .paper { visibility: hidden; }
-    .frames {
+    .frames, .plates {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
       gap: 1.5rem 1rem;
       margin-top: 1.2rem;
     }
-    .frames a { font-size: .875rem; text-decoration: none; }
-    .frames a:hover { color: var(--amber); }
-    .frames img {
+    .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 55rem) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .frames a, .plates a { font-size: .875rem; text-decoration: none; }
+    .frames a:hover, .plates a:hover { color: var(--amber); }
+    .frames img, .plates img {
       aspect-ratio: 1728 / 910;
       display: block;
       width: 100%;
@@ -235,16 +329,61 @@
 <body>
   <main>
     <header>
-      <span><strong>AnyWorld 2.5</strong> <b>·</b> Unreal Engine 5.9</span>
-      <span>Richmond, VA</span>
+      <span class="city">Richmond · <i>After Rain</i></span>
+      <a id="archive-link" href="#archive">Previous films</a>
+      <a id="latest-link" href="#palace=0" hidden>Latest films</a>
     </header>
-    <nav class="films" aria-label="Films">
+    <nav class="films" id="latest" aria-label="Latest films">
+      <a id="palace" href="#palace=0" data-poster="palace.jpg" data-note="palace-note">The Tide Office <small>0:58</small></a>
+      <a id="doors" href="#doors=0" data-poster="doors.jpg" data-note="doors-note">Through the doors <small>0:44</small></a>
+      <a id="ward" href="#ward=0" data-poster="ward.jpg" data-note="ward-note">Beyond Cary <small>1:00</small></a>
+      <a id="leak" href="#leak=0" data-poster="leak.jpg" data-note="leak-note">Follow the leak <small>0:18.6</small></a>
+    </nav>
+    <nav class="films" id="previous" aria-label="Previous films" hidden>
       <a id="district" href="#district=0" data-poster="byrd.jpg" data-note="tour-note">District tour <small>1:14</small></a>
       <a id="street" href="#street=0" data-poster="galaxy.png" data-note="street-note">Street details <small>0:49</small></a>
       <a id="corner" href="#t=0" data-poster="cover.jpg" data-note="walk-note">Uncut walk <small>0:57</small></a>
     </nav>
     <video id="film" controls playsinline preload="metadata" width="1728" height="910"></video>
-    <noscript><a href="district.mp4">District tour</a> · <a href="street.mp4">Street details</a> · <a href="corner.mp4">Uncut walk</a></noscript>
+    <noscript>
+      <a href="palace.mp4">The Tide Office</a> · <a href="doors.mp4">Through the doors</a> · <a href="ward.mp4">Beyond Cary</a> · <a href="leak.mp4">Follow the leak</a>
+      <a href="district.mp4">District tour</a> · <a href="street.mp4">Street details</a> · <a href="corner.mp4">Uncut walk</a>
+    </noscript>
+    <nav id="palace-chapters" class="chapters" aria-label="The Tide Office chapters" hidden>
+      <a href="#palace=0"><small>0:00</small>Heron doors</a>
+      <a href="#palace=2.167"><small>0:02</small>Boulevard</a>
+      <a href="#palace=6.534"><small>0:06</small>Garden</a>
+      <a href="#palace=10.9"><small>0:10</small>McGlothlin Wing</a>
+      <a href="#palace=15.267"><small>0:15</small>Level change</a>
+      <a href="#palace=20.734"><small>0:20</small>Rations</a>
+      <a href="#palace=24"><small>0:24</small>Petitions</a>
+      <a href="#palace=26.167"><small>0:26</small>Cochrane Atrium</a>
+      <a href="#palace=32.734"><small>0:32</small>Skylights</a>
+      <a href="#palace=36"><small>0:36</small>Reserves</a>
+      <a href="#palace=40.367"><small>0:40</small>Radio Room</a>
+      <a href="#palace=43.634"><small>0:43</small>State hall</a>
+      <a href="#palace=50.167"><small>0:50</small>High Office</a>
+    </nav>
+    <nav id="doors-chapters" class="chapters" aria-label="Through the doors chapters" hidden>
+      <a href="#doors=0"><small>0:00</small>Boulevard</a>
+      <a href="#doors=5"><small>0:05</small>Inside</a>
+      <a href="#doors=18"><small>0:18</small>Stairs</a>
+      <a href="#doors=36"><small>0:36</small>Throne</a>
+    </nav>
+    <nav id="ward-chapters" class="chapters" aria-label="Beyond Cary chapters" hidden>
+      <a href="#ward=0"><small>0:00</small>Grove Avenue</a>
+      <a href="#ward=5"><small>0:05</small>Rowhouses</a>
+      <a href="#ward=10"><small>0:10</small>The back lane</a>
+      <a href="#ward=15"><small>0:15</small>Wash day</a>
+      <a href="#ward=20"><small>0:20</small>Red tricycle</a>
+      <a href="#ward=25"><small>0:25</small>The villas</a>
+      <a href="#ward=30"><small>0:30</small>Studio staircase</a>
+      <a href="#ward=35"><small>0:35</small>The mural</a>
+      <a href="#ward=40"><small>0:40</small>The portico</a>
+      <a href="#ward=45"><small>0:45</small>School</a>
+      <a href="#ward=50"><small>0:50</small>History museum</a>
+      <a href="#ward=55"><small>0:55</small>Back to VMFA</a>
+    </nav>
     <nav id="district-chapters" class="chapters" aria-label="District tour chapters" hidden>
       <a href="#district=0"><small>0:00</small>Belmont</a>
       <a href="#district=6"><small>0:06</small>Above West Cary</a>
@@ -266,9 +405,27 @@
       <a href="#street=42"><small>0:42</small>Byrd Theatre · east</a>
     </nav>
     <section aria-labelledby="title">
-      <div>
-        <h1 id="title">Richmond <i>after rain</i></h1>
-        <div id="tour-note">
+      <div class="summary">
+        <p class="credit">AnyWorld 2.5 · Unreal Engine 5.9 <span id="old-label" hidden>· Previous version</span></p>
+        <h1 id="title">The Tide Office</h1>
+        <div id="palace-note">
+          <p>The mayor’s palace · Virginia Museum of Fine Arts</p>
+          <p class="context">A 58-second in-game short with an original commissioned score.</p>
+        </div>
+        <div id="doors-note" hidden>
+          <p>From the boulevard to the High Office</p>
+          <p class="context">One uncut walk, including the level change and game audio.</p>
+          <p class="context">Recorded on the game clock. In live play a brass seal appears while the other map loads; the disk wait is not in this recording.</p>
+        </div>
+        <div id="ward-note" hidden>
+          <p>Richmond, VA</p>
+          <p class="context">Twelve street-level walks, from Grove Avenue back to the Virginia Museum of Fine Arts.</p>
+        </div>
+        <div id="leak-note" hidden>
+          <p>Cochrane Atrium · One continuous shot with game audio</p>
+          <p class="context">From the damaged skylight, across the wall relief and under the ledge to fallen chips and pooled water.</p>
+        </div>
+        <div id="tour-note" hidden>
           <p>Carytown &amp; the Museum District</p>
           <p class="context">Review cut · Nine views with stereo game audio.</p>
         </div>
@@ -280,9 +437,16 @@
           <p>Carytown · W Cary &amp; S Belmont</p>
           <p class="context">An uncut walk to One Eyed Jacques.</p>
         </div>
-        <p class="context">This fictional after-rain world is independent of the local venues.</p>
-        <a class="jump" href="#stills">View game stills</a>
-        · <a class="jump" href="#surfaces">Compare decals</a>
+        <div class="index" id="new-jumps">
+          <a class="jump" href="#compare">Compare versions</a>
+          <a class="jump" href="#gallery">4K game stills</a>
+          <a class="jump" href="#material">Materials</a>
+        </div>
+        <div class="index" id="old-jumps" hidden>
+          <a class="jump" href="#stills">View game stills</a>
+          <a class="jump" href="#surfaces">Compare decals</a>
+          <a class="jump" href="#compare">Compare versions</a>
+        </div>
       </div>
       <div class="actions">
         <div class="row">
@@ -294,7 +458,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 2-2a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m5 2-2 2a5 5 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg>
             <span>Share this moment<small id="moment"></small></span>
           </button>
-          <a id="download" href="district.mp4" download>
+          <a id="download" href="palace.mp4" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
             Download
           </a>
@@ -305,13 +469,113 @@
         </label>
       </div>
     </section>
-    <section id="stills" aria-labelledby="stills-title">
-      <h2 id="stills-title">Game stills</h2>
-      <p class="scope">This first playable district spans about 1.25 km² of Carytown and the Museum District, with 2,090 mapped building footprints. Surrounding streets add context. Exteriors are interpretations, not photo replicas. Store names span different years, and not all original architecture is verified. In the game, only One Eyed Jacques is open.</p>
+    <section class="spread" aria-labelledby="story-title">
+      <div class="story">
+        <div>
+          <p class="eyebrow">Richmond, VA · An original dystopia</p>
+          <h2 id="story-title">The mayor’s palace</h2>
+          <p>The mayor has moved into the museum and taken control of the city’s drinking water.</p>
+          <p class="context">The historic exterior and modern wing draw on the real Virginia Museum of Fine Arts. The interiors are fictional. This world is independent of any real venue, city or publisher.</p>
+        </div>
+        <div>
+          <p class="eyebrow">In the desktop game</p>
+          <p>Three pairs of doors connect the street and palace. Press <kbd>E</kbd> at a door to change maps. Indoors, the city is unloaded; outdoors, the palace interior is unloaded. <kbd>V</kbd> jumps to a station on the current map: the museum outdoors or the throne indoors. It doesn’t take you through a door.</p>
+          <p class="context">The selected playable area covers about 1.25 km² of Carytown and the Museum District. Surrounding streets add context. Most businesses are closed.</p>
+        </div>
+      </div>
+    </section>
+    <section class="spread" id="compare" aria-labelledby="compare-title">
+      <p class="eyebrow">Earlier game / Latest game</p>
+      <h2 id="compare-title">Same camera, two versions</h2>
+      <p class="context">Drag across the frame to compare. Tap Earlier or Latest for the whole view.</p>
+      <div class="places" role="group" aria-label="Comparison view">
+        <label><input type="radio" name="place" value="atrium" checked><span>Atrium · plain</span></label>
+        <label><input type="radio" name="place" value="repeats"><span>Atrium · tiled</span></label>
+        <label><input type="radio" name="place" value="museum"><span>Museum</span></label>
+        <label><input type="radio" name="place" value="yard"><span>Neighborhood</span></label>
+        <label><input type="radio" name="place" value="villas"><span>Villas</span></label>
+        <label><input type="radio" name="place" value="court"><span>Courtyard</span></label>
+      </div>
+      <div id="scenes" style="--split:50%">
+        <div class="scene" id="atrium" data-caption="The intermediate version left the plaster too plain. In the latest version, rust and flaking follow leaks beneath the skylights. Intact areas have a softer finish."></div>
+        <div class="scene" id="repeats" data-caption="In the first version, dark spots repeated in tiles across the plaster. In the latest version, wear gathers beneath the damaged glazing." hidden></div>
+        <div class="scene" id="museum" data-caption="The museum exterior now shows aged metal and glass, with fractures in individual limestone blocks." hidden></div>
+        <div class="scene" id="yard" data-caption="The red tricycle stands in the grass beside a tree trunk with rough, textured bark." hidden></div>
+        <div class="scene" id="villas" data-caption="The rooflines match. Foliage frames the weathered gray-brown masonry and shingled gables. One attic window is lit." hidden></div>
+        <div class="scene" id="court" data-caption="Worn blue-gray paint replaces the white facades. A tree canopy spreads over rough ground cover in the courtyard." hidden></div>
+      </div>
+      <div class="scrub">
+        <button id="earlier" type="button" aria-pressed="false">Earlier</button>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Comparison divider" aria-controls="scenes">
+        <button id="newer" type="button" aria-pressed="false">Latest</button>
+      </div>
+      <p id="caption" aria-live="polite"></p>
+    </section>
+    <section class="spread" id="gallery" aria-labelledby="gallery-title">
+      <p class="eyebrow">Latest game · 3840 × 2022</p>
+      <h2 id="gallery-title">In the palace and beyond</h2>
+      <p class="context">Open a still at full size, then pinch to zoom.</p>
+      <div class="plates">
+        <a href="new-entrance.png">Historic entrance</a>
+        <a href="new-wing.png">McGlothlin Wing</a>
+        <a href="new-garden.png">Garden</a>
+        <a href="new-bronze.png">Bronze heron in the garden pool</a>
+        <a href="new-landing.png">Stair landing</a>
+        <a href="new-plaster.png">Tide Office sign below the damaged skylight</a>
+        <a href="new-throne.png">Throne</a>
+        <a href="new-petitions.png">Petitions</a>
+        <a href="new-quarters.png">Quarters</a>
+        <a href="new-reserve.png">Lit cistern beneath a brass pipe</a>
+        <a href="new-roofs.png">Neighborhood beyond the school’s rooftop equipment and domes</a>
+        <a href="new-yard.png">Tricycle on the lawn</a>
+        <a href="new-porch.png" data-alt="Peeling ochre paint and a warmly lit entrance behind the porch columns.">Grove Avenue porch</a>
+        <a href="new-villas.png" data-alt="Two weathered villas side by side, with a shingled gable and a lit attic window.">Neighboring villas</a>
+        <a href="new-school.png" data-alt="Arched windows and brass lights on the former school tower.">Stuart Avenue tower</a>
+        <a href="new-service.png" data-alt="An abandoned pickup and barrels face weathered delivery doors behind West Cary Street.">Cary loading lane</a>
+      </div>
+      <a class="jump" href="#film">Back to the film</a>
+    </section>
+    <section class="spread" id="material" aria-labelledby="material-title">
+      <p class="eyebrow">Latest game · Materials</p>
+      <h2 id="material-title">Beneath the finish</h2>
+      <p class="context">Five in-engine views from one camera angle per wall. Switch from the lit surface to base color, world normals, roughness or material occlusion. Tap the image for full size.</p>
+      <select id="finish" aria-label="Wall material" aria-controls="buffer-view">
+        <option value="plaster">Cochrane Plaster</option>
+        <option value="stone">McGlothlin Limestone</option>
+      </select>
+      <div class="buffers" role="group" aria-label="Material view" aria-controls="buffer-view">
+        <label><input type="radio" name="buffer" value="lit" checked><span>Lit</span></label>
+        <label><input type="radio" name="buffer" value="base"><span>Base color</span></label>
+        <label><input type="radio" name="buffer" value="normal"><span>World normals</span></label>
+        <label><input type="radio" name="buffer" value="roughness"><span>Roughness</span></label>
+        <label><input type="radio" name="buffer" value="ao"><span>Occlusion</span></label>
+      </div>
+      <a id="buffer-view" href="surface-plaster-lit.jpg" aria-label="Cochrane Plaster, lit, full size"></a>
+      <p class="scope">These two walls use displaced mesh geometry as well as shader relief. Not every surface in the city is displaced. Cloud fields blend rotated scans, but streaks follow leaks at the glazing and stone joints, not the rotation of the texture.</p>
+      <a class="jump" id="watch-leak" href="#leak=0">Watch Follow the leak · 18.6 seconds</a>
+    </section>
+    <section class="spread" id="archive" aria-labelledby="archive-title">
+      <p class="eyebrow">Archive · Previous version</p>
+      <h2 id="archive-title">Before the palace</h2>
+      <p class="context">The films and stills below document the earlier district. At that time, only One Eyed Jacques was open.</p>
+      <nav class="films" aria-label="Play an earlier film">
+        <a href="#district=0">District tour <small>1:14</small></a>
+        <a href="#street=0">Street details <small>0:49</small></a>
+        <a href="#t=0">Uncut walk <small>0:57</small></a>
+      </nav>
+      <div class="index">
+        <a class="jump" href="#stills">Earlier stills</a>
+        <a class="jump" href="#detail">4K texture checks</a>
+        <a class="jump" href="#surfaces">Compare decals</a>
+      </div>
+    </section>
+    <section class="spread" id="stills" aria-labelledby="stills-title">
+      <h2 id="stills-title">Earlier game stills</h2>
+      <p class="scope">The first playable district included 2,090 mapped building footprints. Exteriors are interpretations, not photo replicas. Store names span different years, and not all original architecture is verified.</p>
       <p class="scope">The Uncut walk and five stills marked “Original corner” show the earlier Belmont level. Its civil defense placard became a high-water warning in the district.</p>
       <div id="detail">
         <h3>4K texture checks</h3>
-        <p class="context">Captured in the new district at native 3840 × 2022. Paint + metal uses the camera angle from 0:56 in the uncut walk.</p>
+        <p class="context">Captured in the previous version at native 3840 × 2022. Paint + metal uses the camera angle from 0:56 in the uncut walk.</p>
         <div class="row">
           <a href="belmont-4k.png">Paint + metal</a>
           <a href="cannabist-4k.png">Cannabist · shutters &amp; painted brick</a>
@@ -342,7 +606,7 @@
         <a href="shop.png">Original corner · Shop inscription and shelves</a>
       </div>
       <div id="surfaces">
-        <h3 id="surface-title">Belmont Library · Side wall</h3>
+        <h3 id="surface-title">Belmont Library · Previous version</h3>
         <p class="context">The brick surface and stains remain when the two projected paper posters are switched off. Across the district, high-resolution color is paired with shared or procedural detail for relief and roughness; not every building has its own set of PBR maps.</p>
         <div class="compare" role="group" aria-labelledby="surface-title">
           <input type="radio" id="decals-on" name="decals" aria-controls="wall" checked><label for="decals-on">Decals on</label>
@@ -373,7 +637,7 @@
 
     const moment = document.getElementById('moment');
     const films = new Map();
-    for (const tab of document.querySelectorAll('.films a')) {
+    for (const tab of document.querySelectorAll('.films a[data-poster]')) {
       const key = tab.hash.slice(1).split('=')[0];
       const strip = document.getElementById(`${tab.id}-chapters`);
       const chapters = strip && Array.from(strip.children, a => ({ a, start: Number(a.hash.split('=')[1]) })).reverse();
@@ -386,10 +650,11 @@
     }
 
     function updateMoment() {
-      const seconds = Math.floor(pending ?? film.currentTime);
-      if (seconds === lastSecond) return;
-      lastSecond = seconds;
-      moment.textContent = `${selected.name} · ${clock(seconds)}`;
+      const seconds = pending ?? film.currentTime;
+      if (Math.floor(seconds) !== lastSecond) {
+        lastSecond = Math.floor(seconds);
+        moment.textContent = `${selected.name} · ${clock(lastSecond)}`;
+      }
       const { strip, chapters } = selected;
       if (!strip) return;
       const { a } = chapters.find(chapter => chapter.start <= seconds);
@@ -397,7 +662,9 @@
       if (active) active.removeAttribute('aria-current');
       active = a;
       a.setAttribute('aria-current', 'time');
-      strip.scrollLeft = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+      if (a.offsetLeft < strip.scrollLeft || a.offsetLeft + a.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollLeft = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+      }
     }
 
     function seek() {
@@ -411,10 +678,11 @@
     }
 
     function route() {
-      const match = /^#(district|street|t)=(\d+(?:\.\d+)?)$/.exec(location.hash);
-      if (!match && selected && location.hash) return;
-      const next = films.get(match ? match[1] : 'district');
-      pending = match ? Number(match[2]) : 0;
+      const match = /^#([a-z]+)(?:=(\d+(?:\.\d+)?))?$/.exec(location.hash);
+      const requested = match && films.get(match[1] === 'corner' ? 't' : match[1]);
+      if (!requested && selected && location.hash) return;
+      const next = requested || films.get('palace');
+      pending = requested && match[2] ? Number(match[2]) : 0;
       manual.hidden = true;
       message.textContent = '';
       if (selected !== next) {
@@ -426,9 +694,14 @@
           document.getElementById(entry.tab.dataset.note).hidden = entry !== selected;
           if (entry.strip) entry.strip.hidden = entry !== selected;
         }
-        const { tab } = selected;
+        const { tab, name } = selected;
+        const old = tab.parentElement.id === 'previous';
+        for (const id of ['latest', 'archive-link', 'new-jumps']) document.getElementById(id).hidden = old;
+        for (const id of ['previous', 'latest-link', 'old-label', 'old-jumps']) document.getElementById(id).hidden = !old;
+        document.getElementById('title').textContent = name;
+        document.title = `${name} — Richmond · After Rain`;
         tab.setAttribute('aria-current', 'true');
-        film.setAttribute('aria-labelledby', `${tab.id} title`);
+        film.setAttribute('aria-labelledby', 'title');
         film.poster = tab.dataset.poster;
         film.src = document.getElementById('download').href = `${tab.id}.mp4`;
         replay.disabled = copy.disabled = true;
@@ -452,7 +725,7 @@
     window.addEventListener('hashchange', route);
     route();
 
-    document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', event => {
+    document.querySelectorAll('.films a, .chapters a, #latest-link, #watch-leak').forEach(a => a.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (a.hash !== location.hash) history.pushState(null, '', a.hash);
@@ -460,6 +733,9 @@
       if (a.parentElement === selected.strip) {
         if (film.getBoundingClientRect().top < 0) film.scrollIntoView();
         play();
+      } else if (a !== selected.tab) {
+        window.scrollTo(0, 0);
+        selected.tab.focus({ preventScroll: true });
       }
     }));
 
@@ -471,7 +747,8 @@
     });
 
     copy.addEventListener('click', async () => {
-      const seconds = Math.floor(film.currentTime);
+      const seconds = selected.tab.parentElement.id === 'previous'
+        ? Math.floor(film.currentTime) : Number(film.currentTime.toFixed(3));
       const url = new URL(location.href);
       url.search = '';
       url.hash = `${selected.key}=${seconds}`;
@@ -479,7 +756,7 @@
       message.textContent = '';
       try {
         await navigator.clipboard.writeText(url.href);
-        message.textContent = `Link copied at ${clock(seconds)}.`;
+        message.textContent = `Link copied at ${clock(Math.floor(seconds))}.`;
       } catch {
         link.value = url.href;
         manual.hidden = false;
@@ -489,15 +766,118 @@
     });
     link.addEventListener('click', () => link.select());
 
-    // Keep full-resolution PNGs off the network until the gallery is near.
+    const scenes = document.getElementById('scenes');
+    const split = document.getElementById('split');
+    const earlier = document.getElementById('earlier');
+    const newer = document.getElementById('newer');
+    const places = document.querySelector('.places');
+    let scene;
+
+    // Only request a pair once its frame is on screen.
+    const pairs = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || target.hidden) continue;
+        pairs.unobserve(target);
+        for (const version of ['a', 'b']) {
+          const img = new Image(1728, 910);
+          img.alt = `${target.dataset.place}, ${version === 'a' ? 'earlier' : 'latest'} game`;
+          img.src = `compare-${target.id}-${version}.jpg`;
+          target.append(img);
+        }
+      }
+    });
+    for (const view of scenes.children) pairs.observe(view);
+
+    function divide(value) {
+      split.value = value;
+      const percent = split.valueAsNumber;
+      split.setAttribute('aria-valuetext', `${percent}% earlier, ${100 - percent}% latest`);
+      scenes.style.setProperty('--split', `${percent}%`);
+      scene.classList.toggle('full', percent === 0 || percent === 100);
+      earlier.setAttribute('aria-pressed', percent === 100);
+      newer.setAttribute('aria-pressed', percent === 0);
+    }
+
+    function chooseScene() {
+      const place = places.querySelector('input:checked');
+      scene = document.getElementById(place.value);
+      scene.dataset.place = place.parentElement.textContent;
+      for (const view of scenes.children) view.hidden = view !== scene;
+      document.getElementById('caption').textContent = scene.dataset.caption;
+      divide(split.value);
+    }
+    function routeScene() {
+      const match = /^#(?:compare=)?([a-z]+)$/.exec(location.hash);
+      if (!match) return;
+      const id = match[1] === 'compare' ? 'atrium' : match[1];
+      const place = places.querySelector(`input[value="${id}"]`);
+      if (!place) return;
+      place.checked = true;
+      chooseScene();
+      document.getElementById('compare').scrollIntoView();
+    }
+    places.addEventListener('change', () => {
+      chooseScene();
+      const hash = `#compare=${scene.id}`;
+      if (location.hash.startsWith('#compare')) history.replaceState(null, '', hash);
+      else history.pushState(null, '', hash);
+    });
+    window.addEventListener('hashchange', routeScene);
+    routeScene();
+    if (!scene) chooseScene();
+    split.addEventListener('input', () => divide(split.value));
+    earlier.addEventListener('click', () => divide(100));
+    newer.addEventListener('click', () => divide(0));
+
+    let bounds, startX, startY;
+    function drag(event) {
+      if (!scenes.hasPointerCapture(event.pointerId)) return;
+      if (startX !== null && event.type !== 'pointerup') {
+        const dx = Math.abs(event.clientX - startX);
+        if (dx < 6 || dx <= Math.abs(event.clientY - startY)) return;
+        startX = null;
+      }
+      divide(100 * (event.clientX - bounds.left) / bounds.width);
+    }
+    scenes.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      bounds = scenes.getBoundingClientRect();
+      startX = event.pointerType === 'touch' ? event.clientX : null;
+      startY = event.clientY;
+      scenes.setPointerCapture(event.pointerId);
+      drag(event);
+    });
+    scenes.addEventListener('pointermove', drag);
+    scenes.addEventListener('pointerup', drag);
+
+    const finish = document.getElementById('finish');
+    const buffers = document.querySelector('.buffers');
+    const bufferView = document.getElementById('buffer-view');
+    const materials = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) showBuffer();
+    });
+    function showBuffer() {
+      materials.disconnect();
+      const buffer = buffers.querySelector('input:checked');
+      const img = new Image(1920, 1011);
+      img.alt = `${finish.selectedOptions[0].text}, ${buffer.parentElement.textContent}, full size`;
+      img.src = bufferView.href = `surface-${finish.value}-${buffer.value}.jpg`;
+      bufferView.removeAttribute('aria-label');
+      bufferView.replaceChildren(img);
+    }
+    materials.observe(bufferView);
+    finish.addEventListener('change', showBuffer);
+    buffers.addEventListener('change', showBuffer);
+    // Latest captures have lightweight JPEG previews; archive previews use the originals.
     const stills = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         stills.unobserve(target);
-        target.src = target.parentElement.href;
+        const a = target.parentElement;
+        target.src = a.closest('.plates') ? a.href.replace(/\.png$/, '.jpg') : a.href;
       }
     }, { rootMargin: '160px' });
-    document.querySelectorAll('.frames a').forEach(a => {
+    document.querySelectorAll('.frames a, .plates a').forEach(a => {
       const img = new Image(1728, 910);
       img.alt = a.dataset.alt ?? '';
       img.decoding = 'async';
