@@ -2,9 +2,9 @@
 
 This is Black Eagle, Unit 81.
 
-Look at the one on the right. Give it about four seconds.
+Look at the one on the right. Give it a couple of seconds.
 
-[![Play the 24-second comparison. Only the armor on the right moves. The paint gives way to gray clay and a close-up of the turning helmet in wireframe, then returns.](media/01-Poster.webp)](https://psdwizzard.github.io/carytown-after-rain/drafts/black-eagle-81/media/01-Still-Watch-Topology.mp4)
+[![Play the 16-second loop. The armor on the right turns to look at you. At three seconds its paint gives way to a moving wireframe. The drawing stays still.](media/01-Poster.webp)](https://psdwizzard.github.io/carytown-after-rain/drafts/black-eagle-81/media/01-Still-Watch-Topology.mp4?v=three)
 
 If you read [my article on the Bruiser](https://x.com/PSDWizzard/status/2131151980529860790), you’ve seen a lot of these sheets. I have the agents put the concept art on one side and a render of the model on the other so I can draw on it and send it back.
 
@@ -114,7 +114,7 @@ The chest tips back and the collarbones come up less than a centimeter. The uppe
 
 I asked for subtle. On the first pass the helmet turned 7.2 degrees. It was so subtle I had to ask for more.
 
-Here’s the part I like. The camera is 20.3 degrees off to one side. Turn the helmet 20.3 degrees and he’s looking right at you.
+Here’s the part I like. The camera is 20.3 degrees off to one side. Turn the helmet 20.3 degrees and he’s looking right at you. Here’s the timing if you start at frame 0 in Blender.
 
 ![Two frames and the turn measured from the Blender rig. The helmet turns 20.3 degrees. The chest follows a little later and only turns 2.85 degrees.](media/07-Still-Watch-Timing.webp)
 
@@ -125,9 +125,9 @@ Here’s the part I like. The camera is 20.3 degrees off to one side. Turn the h
 
 If you’re doing this with an agent, ask for those two stills before you render the whole thing. Does he look like he’s looking **at you**, or just turning his head?
 
-That’s one eight-second idle. The video runs it three times. On the second pass the paint comes off and we go in close.
+For the video I cut in at frame 36. He’s looking at you about two and a half seconds in. At three seconds the paint starts coming off. The next time he looks at you, you’re up close and you can see the wireframe.
 
-Look at the bottom of the helmet as he turns away from you. Then look at the collar. That’s the spot I was drawing all over in red.
+Look at the bottom of the helmet as he turns. Then look at the collar. That’s the spot I was drawing all over in red.
 
 ![Close-up of the helmet and chest in the middle of the turn. The edges follow the brow, wrap around the lenses and drop into the collar.](media/08-Wireframe.png)
 
@@ -135,7 +135,7 @@ You’re looking at the edges in the Blender file. The suit has 172,120 quads an
 
 We rendered the painted version in Cycles. For the wireframe the agent took the face edges and bone poses out of Blender and drew the visible edges over a shaded gray version of the suit. Same pose on the same frame, so we can take the paint off and put it back on while he’s moving.
 
-One last thing about looping it. At 30 frames a second, make frame 240 match frame 0, but only use 0 through 239. Otherwise you show the same pose twice at the join. Three passes give us 720 frames, or 24 seconds. The paper and the drawing never move.
+One last thing about the loop. The idle is 240 frames at 30 frames a second. Make frame 240 match frame 0, but only use 0 through 239. I ran that twice. Since I started on frame 36, I ended on frame 35. That gives me 16 seconds and no jump when it starts over. The paper and the drawing never move.
 
 Go back and cover up the drawing on the left. It’s a fairly ordinary idle animation.
 
