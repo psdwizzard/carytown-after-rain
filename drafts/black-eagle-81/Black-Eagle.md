@@ -4,7 +4,7 @@ This is Black Eagle, Unit 81.
 
 Look at the one on the right. Give it about four seconds.
 
-[![Play the eight-second loop. The concept on the left stays still. The model on the right takes a breath and turns to look at you.](media/01-Poster.webp)](https://psdwizzard.github.io/carytown-after-rain/drafts/black-eagle-81/media/01-Still-Watch.mp4)
+[![Play the 24-second comparison. Only the armor on the right moves. The paint gives way to gray clay and a close-up of the turning helmet in wireframe, then returns.](media/01-Poster.webp)](https://psdwizzard.github.io/carytown-after-rain/drafts/black-eagle-81/media/01-Still-Watch-Topology.mp4)
 
 If you read [my article on the Bruiser](https://x.com/PSDWizzard/status/2131151980529860790), you’ve seen a lot of these sheets. I have the agents put the concept art on one side and a render of the model on the other so I can draw on it and send it back.
 
@@ -125,7 +125,17 @@ Here’s the part I like. The camera is 20.3 degrees off to one side. Turn the h
 
 If you’re doing this with an agent, ask for those two stills before you render the whole thing. Does he look like he’s looking **at you**, or just turning his head?
 
-One last thing about the loop. At 30 frames a second, make frame 240 match frame 0, but render 0 through 239. Otherwise you show the same pose twice at the join. We rendered the character against transparency in Cycles. The camera, the paper, the drawing and the shadow under his feet never move.
+That’s one eight-second idle. The video runs it three times. On the second pass the paint comes off and we go in close.
+
+Look at the bottom of the helmet as he turns away from you. Then look at the collar. That’s the spot I was drawing all over in red.
+
+![Close-up of the helmet and chest in the middle of the turn. The edges follow the brow, wrap around the lenses and drop into the collar.](media/08-Wireframe.png)
+
+You’re looking at the edges in the Blender file. The suit has 172,120 quads and 9,198 triangles. If I showed you the game mesh instead, you’d see an extra diagonal across every quad. That’s 353,438 triangles at the highest level of detail.
+
+We rendered the painted version in Cycles. For the wireframe the agent took the face edges and bone poses out of Blender and drew the visible edges over a shaded gray version of the suit. Same pose on the same frame, so we can take the paint off and put it back on while he’s moving.
+
+One last thing about looping it. At 30 frames a second, make frame 240 match frame 0, but only use 0 through 239. Otherwise you show the same pose twice at the join. Three passes give us 720 frames, or 24 seconds. The paper and the drawing never move.
 
 Go back and cover up the drawing on the left. It’s a fairly ordinary idle animation.
 
