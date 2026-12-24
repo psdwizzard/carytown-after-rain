@@ -22,11 +22,19 @@ I’ll go over how we built it, what Claude Fable 5.2 did in AnyPainter, what I 
 
 ## 01. I kept complaining about the neck
 
-I wanted to do my own take on Fallout power armor, somewhere between what you get toward the end of Fallout 4 and the Enclave armor. This is a personal project.
+Here’s what I had in mind going into Black Eagle. That’s my concept for the Bruiser on the left and the final textured model from the last article on the right.
+
+![The Bruiser at the same height in both views. The original concept on the left has a sloping drill arm. On the right, the finished model is wider and the arm hangs nearly straight down.](media/01b-Bruiser.webp)
+
+Look at the arm with the drill on it. In the drawing it angles out from the shoulder. On the model it hangs almost straight down.
+
+As much as I love the concept art, it really did drift from the original design and I wanted to see if we could keep this design closer to the original concept.
+
+Black Eagle is my own take on Fallout power armor, somewhere between what you get toward the end of Fallout 4 and the Enclave armor. This is a personal project.
 
 Out of five designs, I liked Black Eagle, minus the big hood that came up over the helmet. I liked the way the helmet sat down in the collar of another one called Needleback.
 
-Here’s what I sent back after the first model.
+On the Bruiser I’d given each piece of armor on the arm its own color and marked the plane changes in green. We tried the same idea here. Here’s the first Black Eagle model, before we had the separate references. I drew right over both pictures in red.
 
 ![My red lines on the concept and the first model. Follow the top of the chest out to the shoulder.](media/02-Redlines.webp)
 
@@ -42,11 +50,23 @@ You could shorten the neck all day long and you’d still have the wrong chest.
 
 ## 02. Take the picture apart
 
-I asked the agent to take the original sketch into Nano Banana 3 and make a separate image of each piece of armor. We ended up with 16.
+The drawover helped, but it only got us so far. Follow my red line back under the hose. Where does the chest plate end and the collar start?
+
+Rather than draw over the whole suit again, I asked the agent to take the original sketch into Nano Banana 3 and show me each piece of armor by itself. We got 16 separate images.
 
 ![The original blue Black Eagle concept and 16 isolated armor studies, from the helmet down to the boot.](media/03-Parts.webp)
 
-These are modeling references. The agent built the geometry in Blender. For instance, on the outside of the thigh it had built a plate that stuck out. That shape was supposed to go **into** the thigh and curve around the knee.
+Look at the second and third pieces across the top. There’s the collar by itself. Right next to it is the chest with the collar out of the way. Now I can point to the edge I want changed.
+
+The agents used those pictures and my red lines to model the pieces in Blender. Then we put them together. With the helmet and shoulders back on, could I still follow that curve?
+
+Here’s what came back. The one marked 02 on the right is the first fit using the separate pieces. He’s still blue. We didn’t change the paint until later.
+
+![The sketch and blue Black Eagle Model 02, the first fit using both the redlines and 16 part references. The chest still ends in points and the shins narrow above the boots.](media/03b-First-Parts-Fit.webp)
+
+We still weren’t happy with it. We’d made the shins longer, but look how skinny he got just above the boots. And the curve I’d drawn on the chest still came to a point on either side of the helmet.
+
+On the first model there was a plate that stuck out on the side of the thigh. That shape was supposed to go **into** the thigh and curve around the knee.
 
 Keep the original drawing up next to the pieces. Look at how high the armor on the hips comes up. It almost touches the bottom of the chest. There’s a fairly thick waist in there. You just don’t see much of it.
 
